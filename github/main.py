@@ -15,6 +15,9 @@ def add_maintainer(username: str):
 
     members = data["Maintainers"]["members"]
 
+    if user.login in members:
+        return
+
     members.append(user.login)
     members.yaml_add_eol_comment(f"id={user.id}", len(members) -1, 0)
     members.sort(key=str.lower)
